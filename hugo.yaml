@@ -1,0 +1,65 @@
+baseURL: "https://blog.sergiofrutos.es/"
+locale: "es"
+defaultContentLanguage: "es"
+title: "Sergio Frutos · Blog"
+theme: "PaperMod"
+
+enableRobotsTXT: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+params:
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  comments: false
+
+  homeInfoParams:
+    Title: "Hola 👋"
+    Content: "Apuntes personales sobre operaciones, tecnología cotidiana, privacidad, running y movilidad eléctrica. 0 cookies · 0 trackers."
+
+  socialIcons:
+    - name: mastodon
+      url: "https://mastodon.social/@sergiofrutos"
+    - name: github
+      url: "https://github.com/sfrutosr"
+    - name: x
+      url: "https://x.com/sfrutosr"
+    - name: linkedin
+      url: "https://linkedin.com/in/sergiofrutos"
+    - name: rss
+      url: "index.xml"
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    limit: 10
+    keys: ["title", "permalink", "summary", "content"]
+
+menu:
+  main:
+    - identifier: archives
+      name: "Archivo"
+      url: "/archives/"
+      weight: 10
+    - identifier: tags
+      name: "Etiquetas"
+      url: "/tags/"
+      weight: 20
+    - identifier: search
+      name: "Buscar"
+      url: "/search/"
+      weight: 30
+    - identifier: main-site
+      name: "← Web principal"
+      url: "https://sergiofrutos.es/"
+      weight: 40

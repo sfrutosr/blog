@@ -42,10 +42,16 @@ jobs:
           && sudo mv ${{ runner.temp }}/hugo /usr/local/bin/hugo \
           && hugo version
 
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Checkout (SHA-256)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH_HEADER=$(printf "x-access-token:%s" "${GITHUB_TOKEN}" | base64 -w 0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH_HEADER}" \
+            fetch --no-tags --prune origin "+refs/heads/${{ github.ref_name }}:refs/remotes/origin/${{ github.ref_name }}"
+          git checkout --force "${{ github.sha }}"
 
       - name: Setup Pages
         id: pages

@@ -59,7 +59,11 @@ menu:
       name: "Buscar"
       url: "/search/"
       weight: 30
+    - identifier: rss
+      name: "RSS"
+      url: "/index.xml"
+      weight: 40
     - identifier: main-site
       name: "← Web principal"
       url: "https://sergiofrutos.es/"
-      weight: 40
+      weight: 50

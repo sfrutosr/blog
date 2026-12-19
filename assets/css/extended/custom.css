@@ -1,105 +1,209 @@
 /* ==========================================================================
-   Personalización visual para blog.sergiofrutos.es
-   Extensión de PaperMod alineada con la estética de sergiofrutos.es
+   Clon visual exacto de https://sergiofrutos.es/ para Hugo + PaperMod
+   Variables, mesh gradient, textura SVG, glassmorphism, tipografía y acentos
    ========================================================================== */
 
+/* Modo claro (equivalente a body.light-theme en sergiofrutos.es) */
 :root {
-  /* Tipografía alineada con sergiofrutos.es */
+  color-scheme: light;
+
+  /* Variables literales de sergiofrutos.es (light-theme) */
+  --bg-color: #f1f5f9;
+  --mesh-1: rgba(59, 130, 246, 0.065);
+  --mesh-2: rgba(99, 102, 241, 0.055);
+  --mesh-3: rgba(16, 185, 129, 0.035);
+  --mesh-4: rgba(14, 165, 233, 0.03);
+  --text-primary: #09090b;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --card-bg: rgba(255, 255, 255, 0.94);
+  --card-bg-hover: #ffffff;
+  --card-border: rgba(15, 23, 42, 0.12);
+  --card-border-top: rgba(255, 255, 255, 0.98);
+  --card-border-hover: rgba(15, 23, 42, 0.24);
+  --card-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --card-shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.09);
+  --badge-bg: #ecfdf5;
+  --badge-text: #065f46;
+  --badge-border: #a7f3d0;
+  --project-badge-bg: #eef2ff;
+  --project-badge-text: #3730a3;
+  --project-badge-border: #c7d2fe;
+  --blog-badge-bg: #f0f9ff;
+  --blog-badge-text: #0369a1;
+  --blog-badge-border: #bae6fd;
+  --amber-bg: #fffbeb;
+  --amber-text: #b45309;
+  --amber-border: #fde68a;
+  --toggle-bg: rgba(255, 255, 255, 0.85);
+  --toggle-hover: #ffffff;
+  --chip-bg: rgba(15, 23, 42, 0.05);
+  --chip-border: rgba(15, 23, 42, 0.12);
+  --kbd-bg: rgba(15, 23, 42, 0.06);
+  --kbd-border: rgba(15, 23, 42, 0.16);
+  --palette-backdrop: rgba(15, 23, 42, 0.36);
+  --palette-surface: rgba(255, 255, 255, 0.84);
+  --palette-item-active: rgba(15, 23, 42, 0.06);
+  --palette-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+  --spotlight-color: rgba(59, 130, 246, 0.06);
+  --avatar-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  /* Geometría y espaciado */
-  --radius: 16px;
-  --gap: 24px;
+  /* Acento principal (coherente con focus ring y badges de sergiofrutos.es) */
+  --accent: #6366f1;
+  --accent-link: #3730a3;
+  --accent-link-hover: #4f46e5;
+  --noise-opacity: 0.015;
+
+  /* Mapeo a variables de PaperMod */
+  --radius: 20px;
+  --gap: 20px;
   --content-gap: 20px;
-
-  /* Paleta modo claro */
-  --theme: #f1f5f9;
-  --entry: rgba(255, 255, 255, 0.82);
-  --primary: #09090b;
-  --secondary: #475569;
-  --tertiary: rgba(15, 23, 42, 0.08);
-  --content: #1e293b;
-  --code-bg: rgba(15, 23, 42, 0.06);
-  --code-block-bg: #1e1f24;
-  --border: rgba(15, 23, 42, 0.10);
-
-  /* Acentos y superficies */
-  --accent: #414ec6;
-  --accent-hover: #3540ad;
-  --accent-text: #414ec6;
-  --accent-soft: rgba(65, 78, 198, 0.10);
-  --accent-border: rgba(65, 78, 198, 0.32);
-
-  --dot-color: rgba(15, 23, 42, 0.075);
-  --mesh-1: rgba(65, 78, 198, 0.065);
-  --mesh-2: rgba(99, 102, 241, 0.045);
-
-  --card-bg: rgba(255, 255, 255, 0.80);
-  --card-bg-hover: rgba(255, 255, 255, 0.96);
-  --card-border-top: rgba(255, 255, 255, 0.95);
-  --card-border-hover: rgba(65, 78, 198, 0.38);
-  --card-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
-  --card-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.09);
-
-  --header-bg: rgba(241, 245, 249, 0.75);
+  --theme: var(--bg-color);
+  --entry: var(--card-bg);
+  --primary: var(--text-primary);
+  --secondary: var(--text-muted);
+  --tertiary: var(--chip-bg);
+  --content: var(--text-secondary);
+  --code-bg: var(--chip-bg);
+  --code-block-bg: #14161b;
+  --border: var(--card-border);
 }
 
+/* Modo oscuro (equivalente exacto a :root en sergiofrutos.es) */
 :root[data-theme="dark"] {
-  /* Paleta modo oscuro (#262729 + acentos #414ec6) */
-  --theme: #262729;
-  --entry: rgba(255, 255, 255, 0.05);
-  --primary: #f4f4f6;
-  --secondary: rgba(255, 255, 255, 0.62);
-  --tertiary: rgba(255, 255, 255, 0.10);
-  --content: rgba(255, 255, 255, 0.86);
-  --code-bg: rgba(255, 255, 255, 0.08);
-  --code-block-bg: #1d1e21;
-  --border: rgba(255, 255, 255, 0.10);
+  color-scheme: dark;
 
-  /* Acentos y superficies */
-  --accent: #414ec6;
-  --accent-hover: #5865e0;
-  --accent-text: #8f99ff;
-  --accent-soft: rgba(65, 78, 198, 0.24);
-  --accent-border: rgba(65, 78, 198, 0.58);
+  /* Variables literales de sergiofrutos.es (dark) */
+  --bg-color: #0b0c0e;
+  --mesh-1: rgba(37, 99, 235, 0.14);
+  --mesh-2: rgba(99, 102, 241, 0.10);
+  --mesh-3: rgba(16, 185, 129, 0.06);
+  --mesh-4: rgba(56, 189, 248, 0.045);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.86);
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --card-bg: rgba(255, 255, 255, 0.045);
+  --card-bg-hover: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-top: rgba(255, 255, 255, 0.14);
+  --card-border-hover: rgba(255, 255, 255, 0.20);
+  --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.38);
+  --badge-bg: rgba(52, 211, 153, 0.14);
+  --badge-text: #6ee7b7;
+  --badge-border: rgba(52, 211, 153, 0.28);
+  --project-badge-bg: rgba(99, 102, 241, 0.16);
+  --project-badge-text: #a5b4fc;
+  --project-badge-border: rgba(129, 140, 248, 0.30);
+  --blog-badge-bg: rgba(14, 165, 233, 0.14);
+  --blog-badge-text: #7dd3fc;
+  --blog-badge-border: rgba(56, 189, 248, 0.28);
+  --amber-bg: rgba(234, 145, 59, 0.16);
+  --amber-text: #f59e0b;
+  --amber-border: rgba(234, 145, 59, 0.30);
+  --toggle-bg: rgba(255, 255, 255, 0.06);
+  --toggle-hover: rgba(255, 255, 255, 0.12);
+  --chip-bg: rgba(255, 255, 255, 0.055);
+  --chip-border: rgba(255, 255, 255, 0.11);
+  --kbd-bg: rgba(255, 255, 255, 0.11);
+  --kbd-border: rgba(255, 255, 255, 0.22);
+  --palette-backdrop: rgba(6, 7, 10, 0.66);
+  --palette-surface: rgba(18, 19, 23, 0.78);
+  --palette-item-active: rgba(255, 255, 255, 0.09);
+  --palette-shadow: 0 24px 64px rgba(0, 0, 0, 0.60);
+  --spotlight-color: rgba(255, 255, 255, 0.07);
+  --avatar-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
 
-  --dot-color: rgba(255, 255, 255, 0.085);
-  --mesh-1: rgba(65, 78, 198, 0.14);
-  --mesh-2: rgba(99, 102, 241, 0.08);
+  --accent: #6366f1;
+  --accent-link: #a5b4fc;
+  --accent-link-hover: #c7d2fe;
+  --noise-opacity: 0.032;
 
-  --card-bg: rgba(255, 255, 255, 0.048);
-  --card-bg-hover: rgba(255, 255, 255, 0.082);
-  --card-border-top: rgba(255, 255, 255, 0.16);
-  --card-border-hover: rgba(65, 78, 198, 0.62);
-  --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
-  --card-shadow-hover: 0 16px 34px rgba(0, 0, 0, 0.36);
-
-  --header-bg: rgba(38, 39, 41, 0.76);
+  /* Mapeo a variables de PaperMod */
+  --theme: var(--bg-color);
+  --entry: var(--card-bg);
+  --primary: var(--text-primary);
+  --secondary: var(--text-muted);
+  --tertiary: var(--chip-bg);
+  --content: var(--text-secondary);
+  --code-bg: var(--chip-bg);
+  --code-block-bg: #121317;
+  --border: var(--card-border);
 }
 
 /* ==========================================================================
-   Base, tipografía y fondo con patrón de puntos sutil
+   Fondo real (Mesh gradient de 4 capas + textura SVG fractalNoise)
    ========================================================================== */
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-color);
+  transition: background-color 0.35s ease;
 }
 
 body,
 .list,
 [data-theme="dark"] .list {
+  position: relative;
+  min-height: 100vh;
   font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: transparent;
+  background-image: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--theme);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--bg-color);
   background-image:
-    radial-gradient(var(--dot-color) 1px, transparent 1px),
-    radial-gradient(75% 55% at 15% 0%, var(--mesh-1) 0%, transparent 65%),
-    radial-gradient(65% 45% at 88% 8%, var(--mesh-2) 0%, transparent 65%);
-  background-size: 24px 24px, 100% 100%, 100% 100%;
-  background-attachment: fixed;
-  transition: background-color 0.3s ease, color 0.3s ease;
+    radial-gradient(80% 60% at 15% 10%, var(--mesh-1) 0%, transparent 65%),
+    radial-gradient(70% 50% at 88% 12%, var(--mesh-2) 0%, transparent 65%),
+    radial-gradient(75% 55% at 52% 88%, var(--mesh-3) 0%, transparent 68%),
+    radial-gradient(55% 45% at 8% 68%, var(--mesh-4) 0%, transparent 65%);
+  transition: background-color 0.35s ease;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: var(--noise-opacity);
+  transition: opacity 0.35s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.32);
+  color: var(--text-primary);
+}
+
+h1,
+h2,
+h3,
+h4,
+.logo a {
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 code,
@@ -109,117 +213,119 @@ samp {
   font-family: var(--font-mono);
 }
 
-h1,
-h2,
-h3,
-h4,
-.logo a {
-  letter-spacing: -0.02em;
-}
-
-::selection {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 /* ==========================================================================
-   Cabecera minimalista con efecto cristal
+   Cabecera minimalista (glassmorphism coherente con .top-bar / .palette-surface)
    ========================================================================== */
 
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--header-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  background-color: var(--palette-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--card-border);
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .header-nav {
-  line-height: 58px;
+  max-width: 960px;
+  line-height: 60px;
 }
 
 .logo a {
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--primary);
-  transition: color 0.2s ease;
+  color: var(--text-primary);
+  transition: opacity 0.2s ease;
 }
 
 .logo a:hover {
-  color: var(--accent-text);
+  opacity: 0.85;
 }
 
 .menu a {
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  color: var(--secondary);
+  color: var(--text-muted);
   transition: color 0.2s ease;
 }
 
 .menu a:hover {
-  color: var(--primary);
+  color: var(--text-primary);
 }
 
 .menu .active {
-  color: var(--primary);
+  color: var(--text-primary);
   font-weight: 600;
+  text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 0.35rem;
   text-decoration-thickness: 2px;
 }
 
-.theme-toggle {
-  color: var(--secondary);
-  transition: color 0.2s ease, transform 0.2s ease;
+/* Botón selector de tema clonado de .theme-toggle en sergiofrutos.es */
+.theme-toggle,
+button#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  background-color: var(--toggle-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.theme-toggle:hover {
-  color: var(--accent-text);
+.theme-toggle:hover,
+button#theme-toggle:hover {
+  background-color: var(--toggle-hover);
+  border-color: var(--card-border-hover);
+  color: var(--text-primary);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   Bloque de bienvenida (Home Info) e iconos sociales
+   Bloque de bienvenida (Home Info) y píldoras sociales
    ========================================================================== */
 
 .first-entry.home-info {
   min-height: auto;
-  margin: 28px 0 36px;
-  padding: 28px;
-  background: var(--card-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
+  margin: 28px 0 32px;
+  padding: 24px 26px;
+  border-radius: 20px;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
   border-top-color: var(--card-border-top);
-  border-radius: var(--radius);
   box-shadow: var(--card-shadow);
 }
 
 .first-entry.home-info .entry-header h1 {
-  font-size: 1.9rem;
-  line-height: 1.25;
+  font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .first-entry.home-info .entry-content {
   margin: 12px 0 18px;
-  font-size: 1rem;
-  line-height: 1.65;
-  color: var(--secondary);
+  font-size: 0.98rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
 }
 
 .social-icons {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .social-icons a {
@@ -228,177 +334,268 @@ input:focus-visible {
   justify-content: center;
   width: 38px;
   height: 38px;
-  padding: 8px;
-  border-radius: 10px;
-  background: var(--tertiary);
-  border: 1px solid var(--border);
-  color: var(--secondary);
-  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  padding: 9px;
+  border-radius: 14px;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  box-shadow: var(--card-shadow);
+  color: var(--text-secondary);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
 .home-info .social-icons a:first-of-type {
-  padding-inline-start: 8px;
+  padding-inline-start: 9px;
 }
 
 .social-icons a:hover {
   transform: translateY(-2px);
-  color: var(--accent-text);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background-color: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
-   Tarjetas de entradas (Glassmorphism + hover suave)
+   Tarjetas de entradas (.post-entry) — clon exacto de .highlight-card
    ========================================================================== */
 
 .post-entry {
-  background: var(--card-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border);
+  padding: 20px 22px;
+  border-radius: 20px;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
   border-top-color: var(--card-border-top);
-  border-radius: var(--radius);
   box-shadow: var(--card-shadow);
-  padding: 24px 26px;
-  transition:
-    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  color: var(--text-primary);
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .post-entry:hover,
 .post-entry:focus-within {
-  transform: translateY(-3px);
-  background: var(--card-bg-hover);
+  transform: translateY(-2px);
+  background-color: var(--card-bg-hover);
   border-color: var(--card-border-hover);
   box-shadow: var(--card-shadow-hover);
 }
 
 .post-entry .entry-header h2 {
-  font-size: 1.38rem;
-  line-height: 1.35;
-  color: var(--primary);
-  transition: color 0.2s ease;
-}
-
-.post-entry:hover .entry-header h2,
-.post-entry:focus-within .entry-header h2 {
-  color: var(--accent-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--text-primary);
 }
 
 .post-entry .entry-content {
   margin: 10px 0 14px;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 
 .post-entry .entry-footer {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--secondary);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
 }
 
 /* ==========================================================================
-   Artículos, enlaces, citas y bloques de código
+   Artículos, enlaces, citas y código
    ========================================================================== */
 
 .post-title {
-  font-size: clamp(1.85rem, 3.6vw, 2.35rem);
-  line-height: 1.2;
+  font-size: clamp(1.85rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.16;
+  color: var(--text-primary);
+}
+
+.post-description {
+  color: var(--text-secondary);
 }
 
 .post-meta,
 .breadcrumbs {
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .breadcrumbs a {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
   transition: color 0.2s ease;
 }
 
 .breadcrumbs a:hover,
 .post-meta a:hover {
-  color: var(--accent-text);
+  color: var(--text-primary);
 }
 
 .post-content {
-  font-size: 1.03rem;
-  line-height: 1.75;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+}
+
+.post-content strong {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .md-content a:not(.anchor) {
-  color: var(--accent-text);
-  text-decoration-color: var(--accent-border);
+  color: var(--accent-link);
+  text-decoration: underline;
+  text-decoration-color: var(--project-badge-border);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.28rem;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .md-content a:not(.anchor):hover {
-  color: var(--accent-hover);
-  text-decoration-color: var(--accent);
-}
-
-[data-theme="dark"] .md-content a:not(.anchor):hover {
-  color: #b4bcff;
-  text-decoration-color: #8f99ff;
+  color: var(--accent-link-hover);
+  text-decoration-color: currentColor;
 }
 
 .md-content blockquote {
   margin: 22px 0;
-  padding: 12px 18px;
+  padding: 14px 18px;
   border-inline-start: 3px solid var(--accent);
-  background: var(--card-bg);
-  border-radius: 0 12px 12px 0;
-  color: var(--secondary);
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--card-border);
+  border-right: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  border-radius: 0 14px 14px 0;
+  color: var(--text-secondary);
 }
 
+/* Código en línea (clon de .interest-tag / .kbd) */
+.md-content :not(pre) > code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  background-color: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  color: var(--text-primary);
+}
+
+/* Bloques de código (contraste garantizado en modo claro y oscuro) */
 .md-content pre,
 .md-content .highlight pre {
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  background-color: var(--code-block-bg) !important;
+  color: #e2e8f0;
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
 }
 
-.md-content :not(pre) > code {
-  border-radius: 6px;
-  font-size: 0.86em;
-  padding: 2px 6px;
+.md-content pre code {
+  background: transparent;
+  border: none;
+  color: inherit;
 }
 
-/* Etiquetas, archivo, buscador y paginación */
+.copy-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.86);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.copy-code:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Tabla de contenidos */
+details.toc,
+[data-theme="dark"] details.toc {
+  border-radius: 18px;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  box-shadow: var(--card-shadow);
+}
+
+/* ==========================================================================
+   Etiquetas, paginación (.paginav), archivo y buscador
+   ========================================================================== */
+
 .post-tags a,
 .terms-tags a {
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-size: 0.82rem;
-  background: var(--card-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border);
-  color: var(--secondary);
-  transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--chip-bg);
+  border: 1px solid var(--chip-border);
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
 .post-tags a:hover,
 .terms-tags a:hover {
   transform: translateY(-1px);
-  color: var(--accent-text);
-  background: var(--accent-soft);
-  border-color: var(--accent-border);
+  background-color: var(--project-badge-bg);
+  color: var(--project-badge-text);
+  border-color: var(--project-badge-border);
 }
 
-.paginav,
-.searchResults li,
-.archive-entry {
-  background: var(--card-bg);
+.paginav {
+  border-radius: 20px;
+  background-color: var(--card-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.paginav a {
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.paginav a:hover {
+  background-color: var(--card-bg-hover);
+  color: var(--accent-link);
+}
+
+.paginav .title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.archive-entry,
+.searchResults li {
+  border-radius: 18px;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  box-shadow: var(--card-shadow);
+  color: var(--text-primary);
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .archive-entry {
@@ -406,76 +603,116 @@ input:focus-visible {
   margin-bottom: 12px;
 }
 
+.archive-entry:hover,
 .searchResults li:hover,
-.searchResults li:focus-within,
-.archive-entry:hover {
+.searchResults li:focus-within {
   transform: translateY(-2px);
-  background: var(--card-bg-hover);
+  background-color: var(--card-bg-hover);
   border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
 }
 
-.paginav a:hover {
-  background: var(--card-bg-hover);
-  color: var(--accent-text);
+.archive-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
 }
 
 .searchbox input {
   padding: 12px 16px;
-  background: var(--card-bg);
+  border-radius: 14px;
+  background-color: var(--card-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  box-shadow: var(--card-shadow);
+  color: var(--text-primary);
   font-weight: 500;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.searchbox input::placeholder {
+  color: var(--text-muted);
 }
 
 .searchbox input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  background-color: var(--card-bg-hover);
+  border-color: rgba(99, 102, 241, 0.55);
+  box-shadow: 0 0 0 3px var(--project-badge-bg);
   outline: none;
 }
 
+/* Botones de paginación y volver arriba */
+.pagination a,
+.top-link {
+  border-radius: 999px;
+  background-color: var(--toggle-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  box-shadow: var(--card-shadow);
+  color: var(--text-secondary);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.3s ease;
+}
+
+.pagination a:hover,
+.top-link:hover {
+  transform: translateY(-1px);
+  background-color: var(--toggle-hover);
+  border-color: var(--card-border-hover);
+  color: var(--text-primary);
+}
+
 /* ==========================================================================
-   Pie de página y botón volver arriba
+   Pie de página técnico minimalista (clon de .tech-footer)
    ========================================================================== */
 
 .footer {
-  margin-top: 24px;
-  padding: 24px var(--gap) 32px;
-  border-top: 1px solid var(--border);
-  font-size: 0.8rem;
-  color: var(--secondary);
+  margin-top: 28px;
+  padding: 20px var(--gap) 32px;
+  border-top: 1px solid var(--card-border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.footer a {
+  color: var(--text-muted);
+  transition: color 0.2s ease;
 }
 
 .footer a:hover {
-  color: var(--accent-text);
+  color: var(--text-primary);
 }
 
-.top-link {
-  background: var(--card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-  color: var(--secondary);
-  box-shadow: var(--card-shadow);
-  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.3s ease;
-}
+/* ==========================================================================
+   Accesibilidad y responsive (idéntico a sergiofrutos.es)
+   ========================================================================== */
 
-.top-link:hover {
-  transform: translateY(-2px);
-  color: var(--accent-text);
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-}
-
-@media (max-width: 640px) {
+@media (max-width: 560px) {
   .first-entry.home-info,
   .post-entry {
-    padding: 20px;
+    padding: 16px 18px;
+    border-radius: 18px;
   }
 
   .header-nav {
     line-height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

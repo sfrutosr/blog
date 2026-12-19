@@ -1,0 +1,481 @@
+/* ==========================================================================
+   Personalización visual para blog.sergiofrutos.es
+   Extensión de PaperMod alineada con la estética de sergiofrutos.es
+   ========================================================================== */
+
+:root {
+  /* Tipografía alineada con sergiofrutos.es */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Geometría y espaciado */
+  --radius: 16px;
+  --gap: 24px;
+  --content-gap: 20px;
+
+  /* Paleta modo claro */
+  --theme: #f1f5f9;
+  --entry: rgba(255, 255, 255, 0.82);
+  --primary: #09090b;
+  --secondary: #475569;
+  --tertiary: rgba(15, 23, 42, 0.08);
+  --content: #1e293b;
+  --code-bg: rgba(15, 23, 42, 0.06);
+  --code-block-bg: #1e1f24;
+  --border: rgba(15, 23, 42, 0.10);
+
+  /* Acentos y superficies */
+  --accent: #414ec6;
+  --accent-hover: #3540ad;
+  --accent-text: #414ec6;
+  --accent-soft: rgba(65, 78, 198, 0.10);
+  --accent-border: rgba(65, 78, 198, 0.32);
+
+  --dot-color: rgba(15, 23, 42, 0.075);
+  --mesh-1: rgba(65, 78, 198, 0.065);
+  --mesh-2: rgba(99, 102, 241, 0.045);
+
+  --card-bg: rgba(255, 255, 255, 0.80);
+  --card-bg-hover: rgba(255, 255, 255, 0.96);
+  --card-border-top: rgba(255, 255, 255, 0.95);
+  --card-border-hover: rgba(65, 78, 198, 0.38);
+  --card-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  --card-shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.09);
+
+  --header-bg: rgba(241, 245, 249, 0.75);
+}
+
+:root[data-theme="dark"] {
+  /* Paleta modo oscuro (#262729 + acentos #414ec6) */
+  --theme: #262729;
+  --entry: rgba(255, 255, 255, 0.05);
+  --primary: #f4f4f6;
+  --secondary: rgba(255, 255, 255, 0.62);
+  --tertiary: rgba(255, 255, 255, 0.10);
+  --content: rgba(255, 255, 255, 0.86);
+  --code-bg: rgba(255, 255, 255, 0.08);
+  --code-block-bg: #1d1e21;
+  --border: rgba(255, 255, 255, 0.10);
+
+  /* Acentos y superficies */
+  --accent: #414ec6;
+  --accent-hover: #5865e0;
+  --accent-text: #8f99ff;
+  --accent-soft: rgba(65, 78, 198, 0.24);
+  --accent-border: rgba(65, 78, 198, 0.58);
+
+  --dot-color: rgba(255, 255, 255, 0.085);
+  --mesh-1: rgba(65, 78, 198, 0.14);
+  --mesh-2: rgba(99, 102, 241, 0.08);
+
+  --card-bg: rgba(255, 255, 255, 0.048);
+  --card-bg-hover: rgba(255, 255, 255, 0.082);
+  --card-border-top: rgba(255, 255, 255, 0.16);
+  --card-border-hover: rgba(65, 78, 198, 0.62);
+  --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  --card-shadow-hover: 0 16px 34px rgba(0, 0, 0, 0.36);
+
+  --header-bg: rgba(38, 39, 41, 0.76);
+}
+
+/* ==========================================================================
+   Base, tipografía y fondo con patrón de puntos sutil
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+.list,
+[data-theme="dark"] .list {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--theme);
+  background-image:
+    radial-gradient(var(--dot-color) 1px, transparent 1px),
+    radial-gradient(75% 55% at 15% 0%, var(--mesh-1) 0%, transparent 65%),
+    radial-gradient(65% 45% at 88% 8%, var(--mesh-2) 0%, transparent 65%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+h1,
+h2,
+h3,
+h4,
+.logo a {
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Cabecera minimalista con efecto cristal
+   ========================================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--header-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.header-nav {
+  line-height: 58px;
+}
+
+.logo a {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--primary);
+  transition: color 0.2s ease;
+}
+
+.logo a:hover {
+  color: var(--accent-text);
+}
+
+.menu a {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--secondary);
+  transition: color 0.2s ease;
+}
+
+.menu a:hover {
+  color: var(--primary);
+}
+
+.menu .active {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.35rem;
+  text-decoration-thickness: 2px;
+}
+
+.theme-toggle {
+  color: var(--secondary);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent-text);
+}
+
+/* ==========================================================================
+   Bloque de bienvenida (Home Info) e iconos sociales
+   ========================================================================== */
+
+.first-entry.home-info {
+  min-height: auto;
+  margin: 28px 0 36px;
+  padding: 28px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-top-color: var(--card-border-top);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+.first-entry.home-info .entry-header h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+}
+
+.first-entry.home-info .entry-content {
+  margin: 12px 0 18px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--secondary);
+}
+
+.social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--tertiary);
+  border: 1px solid var(--border);
+  color: var(--secondary);
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.home-info .social-icons a:first-of-type {
+  padding-inline-start: 8px;
+}
+
+.social-icons a:hover {
+  transform: translateY(-2px);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+/* ==========================================================================
+   Tarjetas de entradas (Glassmorphism + hover suave)
+   ========================================================================== */
+
+.post-entry {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-top-color: var(--card-border-top);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 24px 26px;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+  transform: translateY(-3px);
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.post-entry .entry-header h2 {
+  font-size: 1.38rem;
+  line-height: 1.35;
+  color: var(--primary);
+  transition: color 0.2s ease;
+}
+
+.post-entry:hover .entry-header h2,
+.post-entry:focus-within .entry-header h2 {
+  color: var(--accent-text);
+}
+
+.post-entry .entry-content {
+  margin: 10px 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--secondary);
+}
+
+.post-entry .entry-footer {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--secondary);
+}
+
+/* ==========================================================================
+   Artículos, enlaces, citas y bloques de código
+   ========================================================================== */
+
+.post-title {
+  font-size: clamp(1.85rem, 3.6vw, 2.35rem);
+  line-height: 1.2;
+}
+
+.post-meta,
+.breadcrumbs {
+  font-size: 0.85rem;
+}
+
+.breadcrumbs a {
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.breadcrumbs a:hover,
+.post-meta a:hover {
+  color: var(--accent-text);
+}
+
+.post-content {
+  font-size: 1.03rem;
+  line-height: 1.75;
+}
+
+.md-content a:not(.anchor) {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-border);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28rem;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.md-content a:not(.anchor):hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent);
+}
+
+[data-theme="dark"] .md-content a:not(.anchor):hover {
+  color: #b4bcff;
+  text-decoration-color: #8f99ff;
+}
+
+.md-content blockquote {
+  margin: 22px 0;
+  padding: 12px 18px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--card-bg);
+  border-radius: 0 12px 12px 0;
+  color: var(--secondary);
+}
+
+.md-content pre,
+.md-content .highlight pre {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.md-content :not(pre) > code {
+  border-radius: 6px;
+  font-size: 0.86em;
+  padding: 2px 6px;
+}
+
+/* Etiquetas, archivo, buscador y paginación */
+.post-tags a,
+.terms-tags a {
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  color: var(--secondary);
+  transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.post-tags a:hover,
+.terms-tags a:hover {
+  transform: translateY(-1px);
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.paginav,
+.searchResults li,
+.archive-entry {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.archive-entry {
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+
+.searchResults li:hover,
+.searchResults li:focus-within,
+.archive-entry:hover {
+  transform: translateY(-2px);
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+}
+
+.paginav a:hover {
+  background: var(--card-bg-hover);
+  color: var(--accent-text);
+}
+
+.searchbox input {
+  padding: 12px 16px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchbox input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+/* ==========================================================================
+   Pie de página y botón volver arriba
+   ========================================================================== */
+
+.footer {
+  margin-top: 24px;
+  padding: 24px var(--gap) 32px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--secondary);
+}
+
+.footer a:hover {
+  color: var(--accent-text);
+}
+
+.top-link {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  color: var(--secondary);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.3s ease;
+}
+
+.top-link:hover {
+  transform: translateY(-2px);
+  color: var(--accent-text);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 640px) {
+  .first-entry.home-info,
+  .post-entry {
+    padding: 20px;
+  }
+
+  .header-nav {
+    line-height: 54px;
+  }
+}

@@ -666,6 +666,105 @@ details.toc,
 }
 
 /* ==========================================================================
+   Bloque minimalista de comentarios hacia perfiles sociales
+   ========================================================================== */
+
+.comments-card {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background-color: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  box-shadow: var(--card-shadow);
+}
+
+.comments-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.comments-desc {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.comments-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.comment-pill {
+  --brand-color: currentColor;
+  --brand-tint: rgba(148, 163, 184, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background-color: var(--toggle-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-border-top);
+  box-shadow: var(--card-shadow);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.comment-pill-mastodon {
+  --brand-color: #6364ff;
+  --brand-tint: rgba(99, 100, 255, 0.14);
+}
+
+.comment-pill-x {
+  --brand-color: currentColor;
+  --brand-tint: rgba(148, 163, 184, 0.14);
+}
+
+.comment-pill:hover {
+  transform: translateY(-2px);
+  background-color: var(--brand-tint);
+  border-color: var(--card-border-hover);
+  border-color: color-mix(in srgb, var(--brand-color) 45%, transparent);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.comment-pill svg {
+  width: 16px;
+  height: 16px;
+  color: var(--brand-color);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.comment-pill:hover svg {
+  transform: scale(1.06);
+}
+
+.comment-handle {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.comment-pill:hover .comment-handle {
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
    Pie de página técnico minimalista (clon de .tech-footer)
    ========================================================================== */
 

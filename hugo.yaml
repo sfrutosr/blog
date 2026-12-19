@@ -17,7 +17,7 @@ params:
   ShowReadingTime: true
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true
-  comments: false
+  comments: true
 
   homeInfoParams:
     Title: "Hola 👋"

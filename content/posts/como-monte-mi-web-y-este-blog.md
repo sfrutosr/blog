@@ -6,6 +6,10 @@ description: "Cómo construí sergiofrutos.es y este blog con HTML puro, Hugo, P
 categories: ["Tecnología", "Web"]
 tags: ["tecnologia", "privacidad", "hugo", "github-pages"]
 summary: "Por qué construí sergiofrutos.es y blog.sergiofrutos.es con HTML puro, Hugo y GitHub Pages: privacidad real, coste mínimo y cero mantenimiento."
+cover:
+  image: "https://sergiofrutos.es/og-image.jpeg"
+  hiddenInSingle: true
+  hiddenInList: true
 ---
 
 Primera publicación del blog y, como no podía ser de otra forma, hay que hablar de la construcción de este sitio.

@@ -6,6 +6,10 @@ description: "Cómo diseñé una calculadora FIFO e IRPF para criptomonedas en C
 categories: ["Tecnología", "Privacidad"]
 tags: ["privacidad", "tecnologia", "herramientas", "irpf"]
 summary: "Calcular plusvalías de criptomonedas no debería obligarte a subir tu historial financiero a un servidor. Así construí una herramienta que trabaja solo en tu navegador."
+cover:
+  image: "https://sergiofrutos.es/og-image.jpeg"
+  hiddenInSingle: true
+  hiddenInList: true
 ---
 
 Cada año, cuando llega el momento de hacer la declaración de la renta, se me empieza a hacer un nudo en el estómago. Me refiero a las operaciones con criptomonedas, y ni siquiera es por tener una gran cantidad de operaciones: es no saber si estoy haciendo bien los cálculos lo que me quita el sueño.

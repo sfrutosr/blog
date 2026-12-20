@@ -14,6 +14,8 @@ outputs:
 
 params:
   defaultTheme: auto
+  images:
+    - "https://sergiofrutos.es/og-image.jpeg"
   ShowReadingTime: true
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true

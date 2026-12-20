@@ -36,6 +36,7 @@ La elección fue **Hugo** con el tema **PaperMod**:
 
 Cada vez que subo una nueva entrada a la rama `main` del repositorio en GitHub, una **GitHub Action** compila el sitio automáticamente y lo publica en `blog.sergiofrutos.es` en menos de un minuto.
 
+![Flujo de despliegue automatizado de blog.sergiofrutos.es con GitHub Actions y Hugo](/images/flujo-despliegue-github-actions.jpeg)
 ## 3. El pequeño tropiezo del primer día: SHA-256 vs SHA-1
 
 No todo sale a la primera. Cuando configuré el repositorio del blog en GitHub y lancé la primera compilación automática, la GitHub Action falló en el paso de *checkout* con un error bastante específico:

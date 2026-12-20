@@ -17,6 +17,13 @@ params:
   ShowReadingTime: true
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true
+  ShowRelatedPosts: true
+  ShowShareButtons: true
+  ShareButtons:
+    - "x"
+    - "linkedin"
+    - "whatsapp"
+    - "telegram"
   comments: true
 
   homeInfoParams:
@@ -67,3 +74,15 @@ menu:
       name: "← Web principal"
       url: "https://sergiofrutos.es/"
       weight: 50
+
+related:
+  includeNewer: true
+  threshold: 50
+  toLower: true
+  indices:
+    - name: tags
+      weight: 100
+    - name: categories
+      weight: 80
+    - name: date
+      weight: 10

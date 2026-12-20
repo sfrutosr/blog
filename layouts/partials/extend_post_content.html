@@ -1,0 +1,20 @@
+{{- if (.Param "ShowRelatedPosts") }}
+  {{- $related := site.RegularPages.Related . | first 3 }}
+  {{- with $related }}
+  <section class="related-posts" aria-labelledby="related-posts-heading">
+    <h2 id="related-posts-heading" class="related-posts-title">Artículos relacionados</h2>
+    <ul class="related-posts-list">
+      {{- range . }}
+      <li>
+        <a class="related-post-link" href="{{ .RelPermalink }}">
+          <span class="related-post-title">{{ .Title }}</span>
+          {{- if not .Date.IsZero }}
+          <time class="related-post-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+          {{- end }}
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+{{- end }}

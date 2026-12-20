@@ -2,6 +2,8 @@
 title: "Cómo monté mi web y este blog con 0 cookies, 0 trackers y 0 servidores"
 date: 2026-12-19T06:55:00+01:00
 draft: false
+description: "Cómo construí sergiofrutos.es y este blog con HTML puro, Hugo, PaperMod y GitHub Pages: privacidad real, 0 cookies, coste mínimo y cero servidores."
+categories: ["Tecnología", "Web"]
 tags: ["tecnologia", "privacidad", "hugo", "github-pages"]
 summary: "Por qué construí sergiofrutos.es y blog.sergiofrutos.es con HTML puro, Hugo y GitHub Pages: privacidad real, coste mínimo y cero mantenimiento."
 ---

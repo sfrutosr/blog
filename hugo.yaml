@@ -14,8 +14,13 @@ outputs:
 
 params:
   defaultTheme: auto
+  author: "Sergio Frutos"
+  description: "Apuntes personales sobre operaciones, tecnología cotidiana, privacidad, running y movilidad eléctrica. 0 cookies · 0 trackers."
   images:
     - "https://sergiofrutos.es/og-image.jpeg"
+  social:
+    twitter: "@sfrutosr"
+    fediverse_creator: "@sergiofrutos@mastodon.social"
   ShowReadingTime: true
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true

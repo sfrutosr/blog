@@ -6,10 +6,6 @@ description: "Reflexiones sobre acompañar a equipos jóvenes en entornos operat
 tags: ["liderazgo", "coaching", "equipos", "operaciones"]
 categories: ["Operaciones", "Liderazgo"]
 summary: "Claves prácticas de mi experiencia acompañando a personas jóvenes en sus primeros pasos dentro de un entorno operativo exigente."
-cover:
-  image: "https://sergiofrutos.es/og-image.jpeg"
-  hiddenInSingle: true
-  hiddenInList: true
 ---
 
 Cuando lideras un equipo joven, que todavía está en formación, la tentación más habitual es confundir acompañar con dar órdenes rápido para que el día salga adelante.

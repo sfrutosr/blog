@@ -6,10 +6,6 @@ description: "Cómo migramos por completo dieticia.com (web, blog y correo elect
 tags: ["hugo", "github-pages", "dns", "cdmon", "icloud", "migracion", "privacidad"]
 categories: ["Tecnología", "Web"]
 summary: "Del hosting WordPress tradicional a una web estática con blog en Hugo y correo en iCloud+. El paso a paso real, con la limpieza de DNS, el susto del CSS y la configuración de SPF, DKIM y DMARC."
-cover:
-  image: "https://sergiofrutos.es/og-image.jpeg"
-  hiddenInSingle: true
-  hiddenInList: true
 ---
 
 Después de montar mi propia web y este blog sobre arquitectura estática, tocaba dar el mismo paso con [dieticia.com](https://dieticia.com): sacarla por completo de un hosting WordPress tradicional en cdmon, con sus cuotas, actualizaciones y mantenimiento, para pasar la web a GitHub Pages, el blog a Hugo + PaperMod y el correo electrónico a iCloud+.

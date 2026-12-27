@@ -1,0 +1,147 @@
+{{- $base := resources.Get "og/base.png" -}}
+{{- $fontBold := resources.Get "og/fonts/Inter-Bold.ttf" -}}
+{{- $fontRegular := resources.Get "og/fonts/Inter-Regular.ttf" -}}
+{{- $fontMono := resources.Get "og/fonts/JetBrainsMono-Medium.ttf" -}}
+
+{{- if and $base $fontBold $fontRegular $fontMono -}}
+  {{- $img := $base -}}
+
+  {{- /* 1. Kicker superior: categoría · fecha · tiempo de lectura */ -}}
+  {{- $months := dict
+    "1" "ENE" "2" "FEB" "3" "MAR" "4" "ABR"
+    "5" "MAY" "6" "JUN" "7" "JUL" "8" "AGO"
+    "9" "SEP" "10" "OCT" "11" "NOV" "12" "DIC"
+  -}}
+  {{- $metaParts := slice -}}
+  {{- with .Params.categories -}}
+    {{- $cat := index . 0 -}}
+    {{- if $cat -}}
+      {{- $metaParts = $metaParts | append (strings.ToUpper $cat) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not .Date.IsZero -}}
+    {{- $m := index $months (printf "%d" .Date.Month) -}}
+    {{- $metaParts = $metaParts | append (printf "%d %s %d" .Date.Day $m .Date.Year) -}}
+  {{- end -}}
+  {{- if gt .ReadingTime 0 -}}
+    {{- $metaParts = $metaParts | append (printf "%d MIN" .ReadingTime) -}}
+  {{- end -}}
+  {{- $kicker := delimit $metaParts "  ·  " -}}
+  {{- if $kicker -}}
+    {{- $img = $img | images.Filter (images.Text $kicker (dict
+      "font" $fontMono
+      "color" "#7dd3fc"
+      "size" 20
+      "x" 104
+      "y" 118
+    )) -}}
+  {{- end -}}
+
+  {{- /* 2. Título con tamaño adaptable y ajuste limpio por palabras (máx. 3 líneas) */ -}}
+  {{- $titleRaw := .Title | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- $titleLen := strings.RuneCount $titleRaw -}}
+  {{- $titleSize := 52 -}}
+  {{- $titleSpacing := 14 -}}
+  {{- $titleMaxChars := 37 -}}
+  {{- if gt $titleLen 82 -}}
+    {{- $titleSize = 42 -}}
+    {{- $titleSpacing = 12 -}}
+    {{- $titleMaxChars = 46 -}}
+  {{- else if gt $titleLen 56 -}}
+    {{- $titleSize = 46 -}}
+    {{- $titleSpacing = 13 -}}
+    {{- $titleMaxChars = 42 -}}
+  {{- end -}}
+
+  {{- $titleWords := split $titleRaw " " -}}
+  {{- $titleLines := slice -}}
+  {{- $cur := "" -}}
+  {{- range $titleWords -}}
+    {{- $w := . -}}
+    {{- if eq $cur "" -}}
+      {{- $cur = $w -}}
+    {{- else if le (strings.RuneCount (printf "%s %s" $cur $w)) $titleMaxChars -}}
+      {{- $cur = printf "%s %s" $cur $w -}}
+    {{- else -}}
+      {{- $titleLines = $titleLines | append $cur -}}
+      {{- $cur = $w -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if ne $cur "" -}}
+    {{- $titleLines = $titleLines | append $cur -}}
+  {{- end -}}
+
+  {{- if gt (len $titleLines) 3 -}}
+    {{- $third := index $titleLines 2 -}}
+    {{- $third = printf "%s…" (strings.TrimRight " ,.;:-—" $third) -}}
+    {{- $titleLines = slice (index $titleLines 0) (index $titleLines 1) $third -}}
+  {{- end -}}
+
+  {{- $titleY := 168 -}}
+  {{- $titleText := delimit $titleLines "\n" -}}
+  {{- $img = $img | images.Filter (images.Text $titleText (dict
+    "font" $fontBold
+    "color" "#ffffff"
+    "size" $titleSize
+    "linespacing" $titleSpacing
+    "x" 104
+    "y" $titleY
+  )) -}}
+
+  {{- /* 3. Subtítulo / descripción (máx. 2 líneas) posicionado bajo el título */ -}}
+  {{- $descRaw := or .Description .Summary | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- $descRaw = replaceRE `\s+` " " $descRaw -}}
+  {{- if $descRaw -}}
+    {{- $descMaxChars := 78 -}}
+    {{- $descWords := split $descRaw " " -}}
+    {{- $descLines := slice -}}
+    {{- $dcur := "" -}}
+    {{- range $descWords -}}
+      {{- $w := . -}}
+      {{- if eq $dcur "" -}}
+        {{- $dcur = $w -}}
+      {{- else if le (strings.RuneCount (printf "%s %s" $dcur $w)) $descMaxChars -}}
+        {{- $dcur = printf "%s %s" $dcur $w -}}
+      {{- else -}}
+        {{- $descLines = $descLines | append $dcur -}}
+        {{- $dcur = $w -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if ne $dcur "" -}}
+      {{- $descLines = $descLines | append $dcur -}}
+    {{- end -}}
+
+    {{- if gt (len $descLines) 2 -}}
+      {{- $second := index $descLines 1 -}}
+      {{- $second = printf "%s…" (strings.TrimRight " ,.;:-—" $second) -}}
+      {{- $descLines = slice (index $descLines 0) $second -}}
+    {{- end -}}
+
+    {{- $titleBlockH := mul (len $titleLines) (add $titleSize $titleSpacing) -}}
+    {{- $descY := add $titleY (add $titleBlockH 18) -}}
+    {{- if gt $descY 372 -}}
+      {{- $descY = 372 -}}
+    {{- end -}}
+    {{- $descText := delimit $descLines "\n" -}}
+    {{- $img = $img | images.Filter (images.Text $descText (dict
+      "font" $fontRegular
+      "color" "#cbd5e1"
+      "size" 23
+      "linespacing" 10
+      "x" 104
+      "y" $descY
+    )) -}}
+  {{- end -}}
+
+  {{- /* 4. Exportar en JPEG q90 (<100 KB para X, Mastodon, LinkedIn y WhatsApp) en /og/<slug>.jpg */ -}}
+  {{- $slug := "" -}}
+  {{- with .File -}}
+    {{- $slug = .ContentBaseName -}}
+  {{- else -}}
+    {{- $slug = .RelPermalink | strings.Trim "/" | replaceRE `[^a-zA-Z0-9-]+` "-" -}}
+  {{- end -}}
+  {{- $targetPath := printf "og/%s.jpg" ($slug | default "post") -}}
+  {{- $out := $img | images.Filter (images.Process "jpg q90") | resources.Copy $targetPath -}}
+  {{- return $out -}}
+{{- end -}}
+{{- return nil -}}

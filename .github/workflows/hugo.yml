@@ -7,6 +7,10 @@ on:
     branches:
       - main
 
+  # Recompilación diaria para publicar posts programados (07:05 UTC = 08:05 CET invierno / 09:05 CEST verano)
+  schedule:
+    - cron: '5 7 * * *'
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 

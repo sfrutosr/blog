@@ -4,7 +4,7 @@ date: 2026-12-20T07:10:00+01:00
 draft: false
 description: "Cómo diseñé una calculadora FIFO e IRPF para criptomonedas en Crypto.com que funciona 100 % en local en tu navegador, sin servidores ni subida de datos."
 categories: ["Tecnología", "Privacidad"]
-tags: ["privacidad", "tecnologia", "herramientas", "irpf"]
+tags: ["Privacidad", "Herramientas"]
 summary: "Calcular plusvalías de criptomonedas no debería obligarte a subir tu historial financiero a un servidor. Así construí una herramienta que trabaja solo en tu navegador."
 ---
 

@@ -3,7 +3,7 @@ title: "Migrar dieticia.com de WordPress en cdmon a GitHub Pages, Hugo e iCloud+
 date: 2026-12-26T11:00:00+01:00
 draft: false
 description: "Cómo migramos por completo dieticia.com (web, blog y correo electrónico) desde un hosting WordPress en cdmon a GitHub Pages, Hugo + PaperMod e iCloud+, con 0 cookies, 0 trackers y sin costes de servidor."
-tags: ["hugo", "github-pages", "dns", "cdmon", "icloud", "migracion", "privacidad"]
+tags: ["Hugo", "Web-Personal", "Privacidad"]
 categories: ["Tecnología", "Web"]
 summary: "Del hosting WordPress tradicional a una web estática con blog en Hugo y correo en iCloud+. El paso a paso real, con la limpieza de DNS, el susto del CSS y la configuración de SPF, DKIM y DMARC."
 ---

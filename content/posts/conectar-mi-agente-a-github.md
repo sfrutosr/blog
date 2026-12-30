@@ -3,12 +3,7 @@ title: "Estaba malo y mi web se salía por la derecha: así le di las llaves de 
 date: 2026-12-29T06:45:00+01:00
 draft: false
 description: "Cómo pasé de usar la IA como un chat que responde a darle acceso a mi repositorio de GitHub para arreglar mi web, con permiso caso a caso y verificación en vivo."
-tags:
-  - github
-  - inteligencia-artificial
-  - agentes
-  - tecnologia-cotidiana
-  - privacidad
+tags: ["Agentes", "Automatización", "Web-Personal"]
 categories:
   - Tecnología
 summary: "Un domingo por la noche, con catarro, mi web se desbordaba en el móvil. En vez de abrir el portátil, conecté mi agente a GitHub y le dije «arréglalo tú». Esto es lo que pasó y dónde pongo los límites."

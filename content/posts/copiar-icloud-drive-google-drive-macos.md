@@ -3,13 +3,7 @@ title: "Mi agente no veía mis facturas: así le di acceso copiando iCloud Drive
 date: 2026-12-29T19:06:00+01:00
 draft: false
 description: "Cómo uso rclone y launchd en macOS para copiar cada día mi carpeta de facturas de iCloud Drive a Google Drive, donde mi agente personal sí puede consultarla, sin instalar Google Drive para ordenadores."
-tags:
-  - macos
-  - automatizacion
-  - rclone
-  - icloud-drive
-  - google-drive
-  - agente-personal
+tags: ["Agentes", "Automatización", "macOS"]
 categories:
   - Tecnología
 summary: "Mis facturas viven en iCloud Drive, pero mi agente personal trabaja con mi Google Drive conectado. Así monté una copia diaria y unidireccional con rclone y launchd para que pueda consultarlas sin darle acceso a todo mi iCloud ni instalar otra aplicación residente en el Mac."

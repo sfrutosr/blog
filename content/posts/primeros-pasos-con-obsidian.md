@@ -3,12 +3,7 @@ title: "Mis primeros pasos con Obsidian: texto plano, plantillas y menos fricci�
 date: 2026-12-27T12:48:38+01:00
 draft: false
 description: Primeras impresiones usando Obsidian en local como editor Markdown para gestionar borradores y publicar en un blog estático con Hugo.
-tags:
-  - hugo
-  - productividad
-  - privacidad
-  - obsidian
-  - markdown
+tags: ["Obsidian", "Herramientas", "Tecnología-Cotidiana"]
 categories:
   - Tecnología
 summary: "Cómo empecé a usar Obsidian sin complicarme con decenas de plugins: archivos locales, una plantilla YAML sencilla y un flujo directo hacia Hugo."

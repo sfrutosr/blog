@@ -3,11 +3,7 @@ title: "Seseña–Vielha en un Tesla Model 3 en Navidad: el problema no fue la a
 date: 2026-12-31T08:00:00+01:00
 draft: false
 description: "Viaje de Navidad de Seseña a Vielha en un Tesla Model 3, con las cinco cargas reales, sus tiempos y sus costes. En ruta, cargar coincidió con el café y el bocata; lo desastroso fue cargar en destino."
-tags:
-  - movilidad-electrica
-  - tesla
-  - viajes
-  - carga
+tags: ["Movilidad-Eléctrica", "Tesla"]
 categories:
   - Movilidad eléctrica
 summary: "Salí de Seseña al 100 %, llegué a Vielha con el 40 % y volví a casa con el 20 %. En autopista, cargar fue el café, el baño y el bocata. Lo peor del viaje fue el cargador de destino: no funcionaba, hubo que llamar y cargó a 30 kW durante 80 minutos."

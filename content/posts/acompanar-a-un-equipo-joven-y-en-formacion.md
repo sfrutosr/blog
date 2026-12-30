@@ -3,7 +3,7 @@ title: "Acompañar a un equipo joven y en formación: por qué la prisa es el pe
 date: 2026-12-25T17:10:00+01:00
 draft: false
 description: "Reflexiones sobre acompañar a equipos jóvenes en entornos operativos exigentes: explicar el para qué, tratar el error como dato y delegar sin soltar el timón."
-tags: ["liderazgo", "coaching", "equipos", "operaciones"]
+tags: ["Operaciones", "Liderazgo"]
 categories: ["Operaciones", "Liderazgo"]
 summary: "Claves prácticas de mi experiencia acompañando a personas jóvenes en sus primeros pasos dentro de un entorno operativo exigente."
 ---

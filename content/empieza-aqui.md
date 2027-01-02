@@ -1,5 +1,6 @@
 ---
 title: "Empieza aquí"
+date: 2027-01-02T08:00:00+01:00
 url: "/empieza-aqui/"
 layout: "single"
 description: "Guía rápida para orientarte en blog.sergiofrutos.es: qué escribo, mejores artículos por tema y cómo seguir el blog sin algoritmos."

@@ -61,6 +61,10 @@ params:
 
 menu:
   main:
+    - identifier: start
+      name: "Empieza aquí"
+      url: "/empieza-aqui/"
+      weight: 5
     - identifier: archives
       name: "Archivo"
       url: "/archives/"
